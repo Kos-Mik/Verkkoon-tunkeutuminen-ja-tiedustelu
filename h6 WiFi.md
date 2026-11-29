@@ -107,7 +107,7 @@ Tarvittaessa osoitetta oltaisiin voitu myös etsiä tallentamalla ensin kaappauk
 sudo airodump-ng --write capture wlan70
 ```
 
-Tämä luo erilaisia tiedostoja, kuten esim. **capture-01.csv**, **capture-01.cap** yms. Lukujärjestys riippuu ihan siitä montako kaappaustiedostoa on jo aiemmin luotu.
+Tämä luo erilaisia capture-nimisiä tiedostoja, kuten esim. **capture-01.csv**, **capture-01.cap** yms.
 Näistä voi etsiä MAC-osoitteen, jos olisi sattunut menemään liveseurannassa ohi:
 
 ```bash
