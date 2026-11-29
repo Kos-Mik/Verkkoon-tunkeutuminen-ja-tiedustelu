@@ -444,13 +444,14 @@ sudo aircrack-ng capture-01.cap
 <p align="center">
 <img width="717" height="581" alt="image" src="https://github.com/user-attachments/assets/7a32372a-3387-442e-943e-a8c5dac1f7cc" />
   <br>
-  <em></em>
+  <em>Ei kättelyä</em>
 </p>
+
+<br>
 
 Ei varsinaisesti muuta uutta tietoa kuin se, että kättelyitä ei ole vielä tehty. WPA2-verkkoon liittymisen yhteydessä asiakas ja tukiasema suorittavat ns. 4-way handshaken, jonka tarkoituksena on muodostaa yhteiset istuntokohtaiset salausavaimet ilman, että salasanaa lähetetään verkon yli. Kättely sisältää kuitenkin riittävästi tietoa salasanaehdokkaiden tarkistamiseen offline-tilassa, minkä vuoksi sen kaappaaminen on WPA2-sanalistahyökkäyksen edellytys (Wi-Fi Professionals, 2019).
 
 Käynnistetään siis kohdennettu kaappaus ainoastaan wifi-mobile -tukiasemasta ja tallennetaan kaikki havaittu liikenne tiedostoon mahdollista WPA-kättelyn talteenottoa varten:
-
 
 ```bash
 sudo airodump-ng -c 6 --bssid F0:9F:C2:71:22:12 -w mobile wlan70
