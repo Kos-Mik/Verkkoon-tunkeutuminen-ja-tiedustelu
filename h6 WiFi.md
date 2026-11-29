@@ -11,7 +11,7 @@
 
 ## a) Tehtävät
 
-### Introduction
+### -------------------------------------- Introduction --------------------------------------
 
 Aloitetaan lineaarisesti WiFiChallenge Labin **Introduction**-osion lämmittelykierroksella:
 
@@ -37,7 +37,7 @@ cat /root/flag.txt
 
 Seuraavaksi voidaan jatkaa **Recon**-osion tehtäviä.
 
-### Recon
+### -------------------------------------- Recon --------------------------------------
 
 #### 01. What is the channel that the wifi-global Access Point is currently using?
 
@@ -186,7 +186,7 @@ sudo mdk4 wlan70 p \
 
 Oikea vastaus on siis **wifi-free**. Sinänsä melko johdonmukaista, kun kyseessä oli myös avoin verkko. Tosin **wifi-butt** on sellainen SSID, jonka voisin ottaa itselleni talteen tulevaisuutta varten...
 
-### OPN
+### -------------------------------------- OPN --------------------------------------
 
 #### 05. What is the flag in the hidden AP router behind default credentials?
 
@@ -313,7 +313,7 @@ Yritin alkuun muutamaa ilmiselvää käyttäjänimi + salasana -yhdistelmää, k
 </p>
 
 
-### Legacy
+### -------------------------------------- Legacy --------------------------------------
 
 #### 07. What is the flag on the wifi-old AP website?
 
@@ -419,7 +419,7 @@ Eli HTTP- ja HTTPS -palvelut ovat tässäkin olemassa. Mennään siis selaimella
 </p>
 
 
-### PSK 
+### -------------------------------------- PSK --------------------------------------
 
 #### 08. What is the wifi-mobile AP password?
 
