@@ -499,7 +499,7 @@ Nyt näillä tiedoilla voimme käynnistää aircrackin:
 sudo aircrack-ng -w /root/rockyou-top100000.txt -b F0:9F:C2:71:22:12 mobile-01.cap
 ```
 
-- **-w /root/rockyou-top100000.txt** = käytettävä sanalista
+- **-w /root/rockyou-top100000.txt** = käytettävä sanalista (tässä kohtaa olin katsonut tehtävän vihjeitä, jotta tiesin tämän tiedoston olemassaolosta).
 - **-b F0:9F:C2:71:22:12** = wifi-mobile-verkon BSSID
 - **mobile-01.cap** = kaappaamani tiedosto, jossa on WPA2-kättely ja PMKID
 
@@ -510,6 +510,33 @@ sudo aircrack-ng -w /root/rockyou-top100000.txt -b F0:9F:C2:71:22:12 mobile-01.c
 </p>
 
 Aircrack onnistui murtamaan verkon salasanan hyödyntämällä kaapattua WPA2-kättelyä ja PMKID:tä yhdessä sanalistan kanssa. Salasana **starwars1** löytyi nopeasti, koska se sisältyi käytettyyn sanalistaan. Tulos havainnollistaa, ettei WPA2:n turvallisuus riipu pelkästään käytetystä salausprotokollasta, vaan myös salasanan vahvuudesta ja ennustettavuudesta.
+
+
+## b) Oma oppiminen
+
+Harjoitus oli mielestäni erittäin mielenkiintoinen, koska pääsin ensimmäistä kertaa käytännössä kokeilemaan langattomiin verkkoihin kohdistuvia hyökkäyksiä sen sijaan, että olisin ainoastaan lukenut niistä teoriassa. Erityisesti pidin siitä, että tehtävät etenivät loogisesti ja eri suojausmenetelmiä pääsi tutkimaan käytännön kautta. Ehdottomasti yksi tämän kurssin mielenkiintoisimmista osioista! 
+
+Tiesin kyllä, että piilotettu SSID on lähinnä muodon vuoksi tehty suojaus, jolla on tarkoitus pitää lainkuuliaiset kansalaiset tietämättöminä sellaisen olemassaolosta, mutta harjoituksessa verkon nimi oli mahdollista selvittää melko suoraviivaisesti oikeilla työkaluilla. Eli roistoilta ja muuten vain uteliaita nuuskijoilta se ei suojaa mitenkään.
+
+WEP-tehtävä oli ehkä koko harjoituksen yllättävin osuus. Vaikka tunneilla käytiinkin läpi sitä, että WEP on vanhentunut suojausmenetelmä, mutta en ollut aikaisemmin nähnyt käytännössä, kuinka helposti avain voidaan lopulta palauttaa riittävän liikennemäärän avulla. Oli myös mielenkiintoista huomata, että ratkaisevaa ei ollut pelkästään käytetty työkalu, vaan se kuinka paljon liikennettä saatiin kerättyä.
+
+WPA2-tehtävä puolestaan auttoi ymmärtämään paremmin, mitä 4-way-kättely ja PMKID käytännössä tarkoittavat. Oli myös yllättävää huomata, kuinka paljon aikaa kului itse ongelman selvittämiseen ja siihen, miksi kättelyä tai PMKID:tä ei aluksi löytynyt. Lopulta ratkaisu löytyi melko yksinkertaisesta asiasta eli laboratorioympäristön uudelleenkäynnistyksestä. Sinänsä harmillista, että tehdyssä tehtävässä en päässyt kokeilemaan deauthentication-kehyksiä. Voi olla, että muissa tehtävissä tämä olisi tullut eteen, mutta itselläni loppui työkiireiden vuoksi aika kesken, etten voinut enää uusia tehtäviä tehdä.
+
+Ehkä kaikkein eniten yllätyin siitä, ettei WPA2:n murtaminen tarkoittanut salauksen varsinaista murtamista. Vaikka verkosta saatiin talteen kättely ja PMKID, hyökkäys onnistui lopulta vain siksi, että salasana oli heikko ja löytyi valmiista sanalistasta. Tämä havainnollisti hyvin sen, että vahvakin suojaus voi menettää merkityksensä, jos käyttäjä valitsee liian helposti arvattavan salasanan.
+
+Harjoitus osoitti myös, että tietoturvatyö on usein paljon muutakin kuin työkalujen suorittamista. Useamman kerran jouduin pysähtymään selvittämään, miksi jokin ei toiminut odotetulla tavalla, tutkimaan virheilmoituksia ja tarkistamaan omia oletuksiani. Juuri nämä tilanteet olivat lopulta niitä, joista opin ehkä kaikkein eniten.
+
+Yleisvaikutelma WiFiChallenge Labeista oli siis erittäin positiivinen. Se tarjosi hyvän yhdistelmän teoriaa ja käytäntöä, ja samalla se konkretisoi hyvin sen, kuinka tärkeää on käyttää ajantasaisia suojausmenetelmiä sekä riittävän vahvoja salasanoja langattomissa verkoissa. Eniten harmittaa se, että töissä on nyt valtava projekti käynnissä ja olen tehnyt pitkiä päiviä, jonka vuoksi aika ei vain riittänyt kaikkien tehtävien tekoon, vaikka kiinnostusta olisikin ollut. Tosin ei kaikkia tehtäviä ollut varmaankaan tarkoitus tehdä. Aion kuitenkin myöhemmin paremmalla ajalla tehdä lisää tehtäviä ja päivittää tätä sivua myöhemmin, koska todennäköisesti tämä tulee olemaan iso osa CTF-koetta - eli dokumentaation pitää olla kunnossa.
+
+## c) Muuttuiko suhtautumiseni WLAN-verkkoihin tämän myötä?
+
+Harjoitusten jälkeen suhtautumiseni WLAN-verkkojen turvallisuuteen on muuttunut hieman aiempaa realistisemmaksi. Vaikka tiesin, että WiFissä on omat puutteensa esimerkiksi langalliseen verkkoon verrattuna, pidin kuitenkin langattomia verkkoja suhteellisen turvallisina, kunhan käytössä oli WPA2 tai uudempi suojaus. Näiden harjoitusten jälkeen ymmärrän kuitenkin paremmin, että verkon turvallisuus ei riipu pelkästään käytetystä suojausprotokollasta, vaan myös sen toteutuksesta ja käyttäjien valinnoista.
+
+Suurin muutos omassa ajattelussani liittyy siihen, kuinka paljon tietoa langattomasta verkosta voidaan kerätä ilman, että verkkoon tarvitsee edes liittyä. En ollut aikaisemmin tullut ajatelleeksi, kuinka paljon tietoa pelkästään verkkoliikennettä tarkkailemalla voidaan saada selville. Tietyllä tavalla jopa pelottavaa, miten helppoa se oli.
+
+Harjoitukset myös vahvistivat käsitystäni siitä, että ihmisten tekemät valinnat ovat usein suurempi tietoturvariski kuin itse teknologia. Vaikka käytössä olisi moderni suojausmenetelmä, heikko salasana voi tehdä siitä käytännössä hyödyttömän. Tästä syystä pidän nykyään vahvojen salasanojen merkitystä entistä tärkeämpänä myös langattomissa verkoissa.
+
+Suhtautumiseni ei siis muuttunut siten, että pitäisin WLAN-verkkoja lähtökohtaisesti turvattomina, mutta ymmärrän nyt paremmin niiden vahvuudet, heikkoudet ja sen, kuinka paljon turvallisuus riippuu oikeista asetuksista ja käyttäjien toiminnasta. Pyrin hankkiutumaan eroon ylimääräisestä piuhasotkusta kotonani, koska olen asentanut vanhaan Sophos AP55C -tukiasemaan avoimen lähdekoodin OpenWrt-käyttiksen, joka tukee WPA3-salausta. Vaikka olenkin valinnut siihen salasanan, jota ei ole helppo murtaa, enkä muutenkaan mielestäni tee ainakaan kovin typeriä tai ilmiselviä valintoja, niin ehkä näiden tietojen valossa palaan takaisin langalliseen verkkoon - foliohattu kun luonteeltani olen.
 
 ## Lähteet
 
