@@ -251,7 +251,7 @@ Koska wlan70 on **monitor**-tilainen rajapinta, on löydettävä verkkoon liitty
 sudo ip link set wlan0 up
 ```
 
-Koska meillä on edellisessä tehtävässä tiedossa halutun tukiaseman MAC-osoite, suoritetaan WLAN-skannaus, josta etsitään BSSID F0:9F:C2:6A:88:26 ja näytetään kyseisen tukiaseman tiedot sekä niitä ympäröivät rivit tarkempaa analysointia varten:
+Meillä on edellisestä tehtävästä tiedossa halutun tukiaseman MAC-osoite, joten suoritetaan WLAN-skannaus, josta etsitään BSSID F0:9F:C2:6A:88:26 ja näytetään kyseisen tukiaseman tiedot sekä niitä ympäröivät rivit tarkempaa analysointia varten:
 
 ```bash
 sudo iw dev wlan0 scan | grep -i -A30 -B10 "f0:9f:c2:6a:88:26"
