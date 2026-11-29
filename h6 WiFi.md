@@ -463,7 +463,7 @@ sudo airodump-ng -c 6 --bssid F0:9F:C2:71:22:12 -w mobile wlan70
 
 Kohdeverkosta löytyi kaksi aktiivista asiakasta, mutta pakettikaappauksen aikana ei havaittu yhtään uutta WPA2-kättelyä. Tämä viittasi siihen, että asiakkaat olivat jo valmiiksi yhteydessä verkkoon eikä uusia liittymistapahtumia tapahtunut kaappauksen aikana. Alkuperäinen kaappaus ei sisältänyt WPA2-kättelyä, mutta sen avulla saatiin kuitenkin tunnistettua asiakkaiden MAC-osoitteet. Tämän vuoksi liikenne rajattiin kohdistetusti wifi-mobile -verkkoon.
 
-Kesti jonkin aikaa selvittää, miten PMKID saatiin tallennettua, sillä kaappaus ei aluksi tuottanut tuloksia. Lopulta laboratorioympäristö käynnistettiin uudelleen ja kohdennettu pakettikaappaus aloitettiin heti tämän jälkeen. Asiakkaiden uudelleenyhdistymisen yhteydessä kaappaukseen tallentui sekä PMKID että WPA2-kättely, joita voitiin hyödyntää myöhemmin wifi-mobile -verkon salasanan murtamisessa aircrackilla.
+Kesti jonkin aikaa selvittää, miten WPA2-autentikointiprosessissa syntyvä PMKID saatiin tallennettua, sillä kaappaus ei aluksi tuottanut tuloksia. Lopulta laboratorioympäristö käynnistettiin uudelleen ja kohdennettu pakettikaappaus aloitettiin heti tämän jälkeen. Asiakkaiden uudelleenyhdistymisen yhteydessä kaappaukseen tallentui sekä PMKID että WPA2-kättely, joita voitiin hyödyntää myöhemmin wifi-mobile -verkon salasanan murtamisessa aircrackilla.
 
 <p align="center">
 <img width="894" height="242" alt="image" src="https://github.com/user-attachments/assets/03ac9a16-f186-4a81-830b-dbdf85c35fa9" />
