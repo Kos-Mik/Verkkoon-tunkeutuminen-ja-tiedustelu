@@ -52,7 +52,7 @@ iw dev
   <em>Ainoa verkkorajapinta, jossa oli toimintaa</em>
 </p>
 
-64 ei kuitenkaan ole oikea vastaus, koska tehtävässä kysyttiin tukiaseman eikä monitori-rajapinnan kanavaa. 
+64 ei kuitenkaan ole oikea vastaus,  tehtävässä kysyttiin tukiaseman eikä monitori-rajapinnan kanavaa. 
 
 Käytetään siis **airodump**-työkalua kuuntelemaan langatonta liikennettä ja listaamaan ympäristön tukiasemat ja niiden ominaisuudet:
 
@@ -73,7 +73,7 @@ Oikea kanava oli siis **44**.
 
 #### 02. What is the MAC of the wifi-IT client?
 
-Edellisessä tehtävässä näkyvä **F0:9F:C2:1A:CA:25** ei ollut oikea vastaus, koska airodump-ng jakaa näkymän kahteen osaan: **yläosa** on tukiasemat ja **alaosa** asiakaslaite (clients/stations).
+Edellisessä tehtävässä näkyvä **F0:9F:C2:1A:CA:25** ei ollut oikea vastaus,  airodump-ng jakaa näkymän kahteen osaan: **yläosa** on tukiasemat ja **alaosa** asiakaslaite (clients/stations).
 Samaa komentoa käyttäen kuin aiemmassakin tehtävässä, annoin airodumpin pyöriä tällä kertaa kauemmin:
 
 
@@ -155,7 +155,7 @@ Vihjeen perusteella ladataan siis **rockyou.txt**-tiedosto:
 wget https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt
 ```
 
-Huomasin myös, että iso osa ESSID:stä alkaa wifi-alkuisesti. Muutin siis rockyou.txt-tiedostoa niin, että jokaisen sanan eteen tulee wifi-alkuliite, ja koska rockyoussa on yhteensä tällä hetkellä **14344391** sanaa, on järkevää trimmata sanojen määrää alkuliitemuunnoksen jälkeen vielä niin, että merkkejä on yhteensä 9 (eli **wifi-** + **4** merkkiä).
+Huomasin myös, että iso osa ESSID:stä alkaa wifi-alkuisesti. Muutin siis rockyou.txt-tiedostoa niin, että jokaisen sanan eteen tulee wifi-alkuliite, ja  rockyoussa on yhteensä tällä hetkellä **14344391** sanaa, on järkevää trimmata sanojen määrää alkuliitemuunnoksen jälkeen vielä niin, että merkkejä on yhteensä 9 (eli **wifi-** + **4** merkkiä).
 
 ```bash
 sed 's/^/wifi-/' rockyou.txt > wifi-rockyou.txt
@@ -245,7 +245,7 @@ phy#0
 		txpower 0.00 dBm
 ```
 
-Koska wlan70 on **monitor**-tilainen rajapinta, on löydettävä verkkoon liittymiseen tarvittava **managed**-tilainen rajapinta. Koska kaikki managed-rajapinnat näyttivät samanlaisilta, päätin aloittaa **wlan0**-rajapinnasta, koska se on tavallisesti ensisijainen WLAN-rajapinta Linux-järjestelmissä. Otetaan verkkokortti käyttöön, jotta sillä voidaan skannata ja muodostaa yhteyksiä:
+Koska wlan70 on **monitor**-tilainen rajapinta, on löydettävä verkkoon liittymiseen tarvittava **managed**-tilainen rajapinta. Kaikki managed-rajapinnat näyttivät samanlaisilta, joten päätin aloittaa lineaarisessa järjestyksessä eli ensin **wlan0**-rajapinnasta, sillä se on tavallisesti ensisijainen WLAN-rajapinta Linux-järjestelmissä. Otetaan verkkokortti käyttöön, jotta sillä voidaan skannata ja muodostaa yhteyksiä:
 
 ```bash
 sudo ip link set wlan0 up
@@ -350,7 +350,7 @@ sudo aircrack-ng wep.cap
 
 Aircrack-ng palautti WEP-avaimen muodossa 11:BB:33:CD:55. Yhteyttä muodostettaessa iw-komennon virheilmoituksesta havaittiin, että avain tulee syöttää 10-merkkisenä heksadesimaalijonona muodossa **d:index:data**. Tämän perusteella kaksoispisteet poistettiin, jolloin avaimesta muodostui **11BB33CD55** ja avaimen lopullinen muoto oli **d:0:11BB33CD55**. Koska aircrack-ng ei ilmoittanut käytössä olevaa avainindeksiä, käytettiin yleisintä WEP-verkkojen oletusindeksiä 0, mikä osoittautui toimivaksi ratkaisuksi. Muussa tapauksessa oltaisiin jouduttu kokeilemaan indeksejä 1, 2 tai 3, jos 0 ei olisi ollut oikea. 
 
-Koska wlan0 on edelleen edellisen tehtävän jäljiltä yhteydessä wifi-free -verkkoon, katkaistaan yhteys ja tarkistetaan yhteys:
+Tässä kohtaa huomasin, että wlan0 on edelleen edellisen tehtävän jäljiltä yhteydessä wifi-free -verkkoon, joten katkaistaan yhteys ja tarkistetaan sen tila:
 
 ```bash
 sudo iw dev wlan0 disconnect
