@@ -524,3 +524,4 @@ Kokonaisuudessaan tämä kurssin osio oli äärimmäisen mielenkiintoinen ja ope
 
 - Arch Linux s.a. MDK4(2) System Calls Manual. Luettavissa: https://man.archlinux.org/man/extra/mdk4/mdk4.8.en. Luettu: 26.11.2026.
 - Wi-Fi Professionals 2019. 4-Way Handshake. Luettavissa: https://www.wifi-professionals.com/2019/01/4-way-handshake. Luettu: 29.11.2026.
+- Microsoft Copilot -tekoälyä on käytetty apuna käsitteiden avaamisessa. 
