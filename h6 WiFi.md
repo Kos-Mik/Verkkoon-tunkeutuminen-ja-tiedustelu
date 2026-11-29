@@ -506,7 +506,7 @@ Ehkä kaikkein eniten yllätyin siitä, ettei WPA2:n murtaminen tarkoittanut sal
 
 Harjoitus osoitti myös, että tietoturvatyö on usein paljon muutakin kuin työkalujen suorittamista. Useamman kerran jouduin pysähtymään selvittämään, miksi jokin ei toiminut odotetulla tavalla, tutkimaan virheilmoituksia ja tarkistamaan omia oletuksiani. Juuri nämä tilanteet olivat lopulta niitä, joista opin ehkä kaikkein eniten.
 
-Yleisvaikutelma WiFiChallenge Labeista oli siis erittäin positiivinen. Se tarjosi hyvän yhdistelmän teoriaa ja käytäntöä, ja samalla se konkretisoi hyvin sen, kuinka tärkeää on käyttää ajantasaisia suojausmenetelmiä sekä riittävän vahvoja salasanoja langattomissa verkoissa. Eniten harmittaa se, että töissä on nyt valtava projekti käynnissä ja olen tehnyt pitkiä päiviä, jonka vuoksi aika ei vain riittänyt kaikkien tehtävien tekoon, vaikka kiinnostusta olisikin ollut. Tosin ei kaikkia tehtäviä ollut varmaankaan tarkoitus tehdä. Aion kuitenkin myöhemmin paremmalla ajalla tehdä lisää tehtäviä ja päivittää tätä sivua myöhemmin, koska todennäköisesti tämä tulee olemaan iso osa CTF-koetta - eli dokumentaation pitää olla kunnossa, koska en mitenkään voi ulkoa muistaa tätä kaikkea.
+Yleisvaikutelma WiFiChallenge Labeista oli siis erittäin positiivinen. Se tarjosi hyvän yhdistelmän teoriaa ja käytäntöä, ja samalla se konkretisoi hyvin sen, kuinka tärkeää on käyttää ajantasaisia suojausmenetelmiä sekä riittävän vahvoja salasanoja langattomissa verkoissa. Eniten harmittaa se, että töissä on nyt valtava projekti käynnissä ja olen tehnyt pitkiä päiviä, jonka vuoksi aika ei vain riittänyt kaikkien tehtävien tekoon, vaikka kiinnostusta olisikin ollut. Tosin eihän kaikkia tehtäviä ollut edes tarkoituskaan tehtävänannon mukaan tehdä. Aion kuitenkin myöhemmin paremmalla ajalla tehdä lisää tehtäviä ja päivittää tätä sivua myöhemmin, koska todennäköisesti tämä tulee olemaan iso osa CTF-koetta - eli dokumentaation pitää olla kunnossa, koska en mitenkään voi ulkoa muistaa tätä kaikkea.
 
 ## c) Muuttuiko suhtautumiseni WLAN-verkkoihin tämän myötä?
 
@@ -524,4 +524,4 @@ Kokonaisuudessaan tämä kurssin osio oli äärimmäisen mielenkiintoinen ja ope
 
 - Arch Linux s.a. MDK4(2) System Calls Manual. Luettavissa: https://man.archlinux.org/man/extra/mdk4/mdk4.8.en. Luettu: 26.11.2026.
 - Wi-Fi Professionals 2019. 4-Way Handshake. Luettavissa: https://www.wifi-professionals.com/2019/01/4-way-handshake. Luettu: 29.11.2026.
-- Microsoft Copilot -tekoälyä on käytetty apuna käsitteiden avaamisessa. 
+- Microsoft Copilot
