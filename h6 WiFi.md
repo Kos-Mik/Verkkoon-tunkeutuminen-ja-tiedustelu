@@ -440,10 +440,78 @@ Eli HTTP- ja HTTPS -palvelut ovat tässäkin olemassa. Mennään siis selaimella
 </p>
 
 
+### PSK 
+
+#### 08. What is the wifi-mobile AP password?
+
+Aloitetaan tämäkin tehtävä jälleen käyttämällä airodumpia wlan70-rajapinnassa, mutta otetaan tällä kertaa kaappaustoiminto mukaan:
+
+```bash
+sudo airodump-ng --write capture wlan70
+```
+
+<p align="center">
+<img width="998" height="590" alt="image" src="https://github.com/user-attachments/assets/97c9fd1d-303c-4e2d-88a8-241bd7a5e4b4" />
+  <br>
+  <em>Kaappaus tallennettu</em>
+</p>
+
+Tutkitaan aircrackilla tallennettua kaappausta:
+
+```bash
+sudo aircrack-ng capture-01.cap
+```
+
+<p align="center">
+<img width="717" height="581" alt="image" src="https://github.com/user-attachments/assets/7a32372a-3387-442e-943e-a8c5dac1f7cc" />
+  <br>
+  <em></em>
+</p>
+
+Ei varsinaisesti muuta uutta tietoa kuin se, että kättelyitä ei ole vielä tehty. WPA2-verkkoon liittymisen yhteydessä asiakas ja tukiasema suorittavat ns. 4-way handshaken, jonka tarkoituksena on muodostaa yhteiset istuntokohtaiset salausavaimet ilman, että salasanaa lähetetään verkon yli. Kättely sisältää kuitenkin riittävästi tietoa salasanaehdokkaiden tarkistamiseen offline-tilassa, minkä vuoksi sen kaappaaminen on WPA2-sanalistahyökkäyksen edellytys (Wi-Fi Professionals, 2019).
+
+Käynnistetään siis kohdennettu kaappaus ainoastaan wifi-mobile -tukiasemasta ja tallennetaan kaikki havaittu liikenne tiedostoon mahdollista WPA-kättelyn talteenottoa varten:
 
 
+```bash
+sudo airodump-ng -c 6 --bssid F0:9F:C2:71:22:12 -w mobile wlan70
+```
 
+- **-c 6** lukitsee kuuntelun kanavalle 6, jolla wifi-mobile toimii.
+- **--bssid F0:9F:C2:71:22:12** rajaa kaappauksen vain kyseiseen tukiasemaan ja sen asiakkaisiin.
+- **-w mobile** tallentaa kaapatut paketit mobile-nimisiin tiedostoihin.
+
+Kohdeverkosta löytyi kaksi aktiivista asiakasta, mutta pakettikaappauksen aikana ei havaittu yhtään uutta WPA2-kättelyä. Tämä viittasi siihen, että asiakkaat olivat jo valmiiksi yhteydessä verkkoon eikä uusia liittymistapahtumia tapahtunut kaappauksen aikana. Alkuperäinen kaappaus ei sisältänyt WPA2-kättelyä, mutta sen avulla saatiin kuitenkin tunnistettua asiakkaiden MAC-osoitteet. Tämän vuoksi liikenne rajattiin kohdistetusti wifi-mobile-verkkoon.
+
+Kesti jonkin aikaa selvittää, miten PMKID saatiin tallennettua, sillä kaappaus ei aluksi tuottanut tuloksia. Lopulta laboratorioympäristö käynnistettiin uudelleen ja kohdennettu pakettikaappaus aloitettiin heti tämän jälkeen. Asiakkaiden uudelleenyhdistymisen yhteydessä kaappaukseen tallentui sekä PMKID että WPA2-kättely, joita voitiin hyödyntää wifi-mobile-verkon salasanan murtamisessa sanalistahyökkäyksellä.
+
+<p align="center">
+<img width="894" height="242" alt="image" src="https://github.com/user-attachments/assets/03ac9a16-f186-4a81-830b-dbdf85c35fa9" />
+  <br>
+  <em>PMKID löytyi</em>
+</p>
+
+Kättelyn hankkimiseksi kokeiltiin myös deauthentication-kehyksiä (**aireplay-ng --deauth**), mutta niiden ei havaittu tuottavan käyttökelpoista tulosta ainakaan tässä harjoitusympäristössä, koska monitorirajapinnan kanava vaihtui ajoittain automaattisesti, mikä vaikeutti liikenteen kaappaamista. Voi tosiaan olla, että tämä tehtävä ei tue deauthia.
+
+Nyt näillä tiedoilla voimme käynnistää aircrackin:
+
+```bash
+sudo aircrack-ng -w /root/rockyou-top100000.txt -b F0:9F:C2:71:22:12 mobile-01.cap
+```
+
+- **-w /root/rockyou-top100000.txt** = käytettävä sanalista
+- **-b F0:9F:C2:71:22:12** = wifi-mobile-verkon BSSID
+- **mobile-01.cap** = kaappaamani tiedosto, jossa on WPA2-kättely ja PMKID
+
+<p align="center">
+<img width="727" height="547" alt="image" src="https://github.com/user-attachments/assets/b3cc9809-2cce-4bde-8f8e-32e233763f84" />
+  <br>
+  <em>Salasana löytyi</em>
+</p>
+
+Aircrack onnistui murtamaan verkon salasanan hyödyntämällä kaapattua WPA2-kättelyä ja PMKID:tä yhdessä sanalistan kanssa. Salasana **starwars1** löytyi nopeasti, koska se sisältyi käytettyyn sanalistaan. Tulos havainnollistaa, ettei WPA2:n turvallisuus riipu pelkästään käytetystä salausprotokollasta, vaan myös salasanan vahvuudesta ja ennustettavuudesta.
 
 ## Lähteet
 
-Arch Linux s.a. MDK4(2) System Calls Manual. Luettavissa: https://man.archlinux.org/man/extra/mdk4/mdk4.8.en. Luettu: 26.11.2026.
+- Arch Linux s.a. MDK4(2) System Calls Manual. Luettavissa: https://man.archlinux.org/man/extra/mdk4/mdk4.8.en. Luettu: 26.11.2026.
+- Wi-Fi Professionals 2019. 4-Way Handshake. Luettavissa: https://www.wifi-professionals.com/2019/01/4-way-handshake. Luettu: 29.11.2026.
