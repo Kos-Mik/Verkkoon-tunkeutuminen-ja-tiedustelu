@@ -26,11 +26,6 @@ Katsotaan tiedoston sisältö:
 cat /root/flag.txt
 ```
 
-<details>
-<summary><b>Katso vastaus</b></summary>
-  
-  <br>
-  
 **flag{2162ae75cdefc5f731dfed4efa8b92743d1fb556}**
 
 <p align="center">
@@ -39,8 +34,6 @@ cat /root/flag.txt
   <em>Lippu</em>
 </p>
 
-
-</details>
 
 Seuraavaksi voidaan jatkaa **Recon**-osion tehtäviä.
 
@@ -66,10 +59,7 @@ Käytetään siis **airodump**-työkalua kuuntelemaan langatonta liikennettä ja
 ```bash
 airodump-ng wlan70
 ```
-<details>
-<summary><b>Katso vastaus</b></summary>
 
-<br>
 
 <p align="center">
 <img width="886" height="531" alt="image" src="https://github.com/user-attachments/assets/ac003268-d081-46ba-a8b3-2a8b41105a62" />
@@ -79,17 +69,13 @@ airodump-ng wlan70
 
 Oikea kanava oli siis **44**.
 
-</details>
+
 
 #### 02. What is the MAC of the wifi-IT client?
 
 Edellisessä tehtävässä näkyvä **F0:9F:C2:1A:CA:25** ei ollut oikea vastaus, koska airodump-ng jakaa näkymän kahteen osaan: **yläosa** on tukiasemat ja **alaosa** asiakaslaite (clients/stations).
 Samaa komentoa käyttäen kuin aiemmassakin tehtävässä, annoin airodumpin pyöriä tällä kertaa kauemmin:
 
-<details>
-<summary><b>Katso vastaus</b></summary>
-
-<br>
 
 <p align="center">
 <img width="822" height="559" alt="image" src="https://github.com/user-attachments/assets/44474db1-329f-4511-9036-06c6d6cb7ac5" />
@@ -99,16 +85,12 @@ Samaa komentoa käyttäen kuin aiemmassakin tehtävässä, annoin airodumpin py�
 
 Oikea MAC oli siis **10:F9:6F:AC:53:52**
 
-</details>
 
 #### 03. What is the probe of 78:C1:A7:BF:72:46?
 
 Tässä tehtävässä annoin taas airodumpin pyöriä pidempään. Airodump-ng pitää muistissaan vain viime aikoina havaittuja asemia, joten jotkut vilahtivat taulukossa melko nopeasti ja katosivat sen jälkeen. Onnekkaan sattuman kautta löysin 78:C1:A7:BF:72:46 lähettämän probe-pyynnön ensimmäisellä kerralla:
 
-<details>
-<summary><b>Katso vastaus</b></summary>
 
-<br>
 
 <p align="center">
 <img width="885" height="145" alt="image" src="https://github.com/user-attachments/assets/b99d9b69-73d9-48e7-9952-90af923a0b58" />
@@ -138,9 +120,6 @@ grep "78:C1:A7:BF:72:46" capture-01.csv
   <em>Probe löytyy näinkin</em>
 </p>
 
-
-
-</details>
 
 #### 04. What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?
 
