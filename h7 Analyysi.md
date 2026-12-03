@@ -10,7 +10,7 @@
 
 ## x) Luntti
 
-Tässä tulee olemaan ns. cheatsheet kaikista tehdyistä asioista. 
+Tässä tulee olemaan ns. cheatsheet kaikista tehdyistä asioista. Tämä on vain nopeaa silmäilyä ajatellen tehty, sillä seikkaperäisemmät ohjeet ja vaiheet ovat tarpeen vaatiessa omissa tehtävissään.
 
 ## 1. Korva netissä (H1)
 
@@ -739,7 +739,6 @@ Heikko salasana löytyi sanalistasta.
 
 ### Huom!
 
-
 - Monitor mode mahdollistaa passiivisen tiedustelun.
 
 - Piilotettu SSID ei suojaa verkkoa.
@@ -747,4 +746,68 @@ Heikko salasana löytyi sanalistasta.
 - WPA2:n turvallisuus riippuu paljon salasanasta.
 
 - PMKID ja handshake mahdollistavat offline-hyökkäykset.
+
+### Monitorointitila ja WLAN-verkkojen tiedustelu
+
+WLAN-verkon tutkiminen alkaa yleensä monitorointitilan käyttöönotolla. Monitor mode eroaa normaalista verkkoyhteydestä siten, että verkkokortti ei liity mihinkään verkkoon, vaan kuuntelee kaikkea radioliikennettä valitulla kanavalla. Tämä mahdollistaa tukiasemien, asiakaslaitteiden ja hallintakehysten tarkastelun ilman yhteyttä verkkoon.
+
+Monitorointitilan aktivointi:
+
+```bash
+sudo airmon-ng start wlan0
+```
+
+Komento luo kuuntelua varten uuden rajapinnan:
+
+```text
+wlan0mon
+```
+
+#### Passiivinen tiedustelu
+
+Ensimmäinen vaihe on ympäristön kartoitus. Tavoitteena on selvittää lähialueen tukiasemat, käytetyt kanavat, salausmenetelmät sekä laitevalmistajat.
+
+2,4 GHz verkkojen skannaus:
+
+```bash
+airodump-ng wlan0mon -w scan --manufacturer
+```
+
+Kaikkia verkkoja ei välttämättä löydy oletusskannauksella. Osa verkoista toimii 5 GHz taajuusalueella.
+
+5 GHz verkkojen etsintä:
+
+```bash
+airodump-ng --band a wlan0mon
+```
+
+#### Kohdennettu kaappaus
+
+Kun kiinnostava tukiasema on tunnistettu, kuuntelu voidaan rajata yhteen verkkoon. Tämä vähentää ylimääräistä liikennettä ja helpottaa myöhempää analysointia.
+
+Esimerkki yhden tukiaseman liikenteen tallentamisesta:
+
+```bash
+airodump-ng -c 4 --bssid AA:BB:CC:DD:EE:FF -w capture wlan0mon
+```
+
+Missä:
+
+```text
+-c 4       = kuunneltava kanava
+--bssid    = kohdetukiaseman MAC-osoite
+-w capture = kaappaustiedoston nimi
+```
+
+Kaappauksesta voidaan tunnistaa esimerkiksi:
+
+- BSSID (tukiaseman MAC-osoite)
+- ESSID (verkon nimi)
+- asiakkaat (Stations)
+- Probe Request -pyynnöt
+- WPA Handshake
+- PMKID-tiedot
+
+Keskeinen havainto oli, että passiivinen kuuntelu paljastaa huomattavan paljon tietoa langattomasta verkosta ilman että hyökkääjän tarvitsee liittyä verkkoon lainkaan.
+
 
