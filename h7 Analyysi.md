@@ -389,8 +389,48 @@ Valmistajan ratkaisu voi tehdä muuten turvallisesta järjestelmästä haavoittu
 
 - Kaikki RFID-toteutukset eivät ole yhtä turvallisia
 
+### FIDO2-avaimen tutkiminen
 
----
+FIDO2-avaimet mahdollistavat vahvan tunnistautumisen ilman perinteisiä salasanoja. Linkistä https://github.com/vicondoa/d2b/blob/main/docs/how-to/use-usb-security-key.md sai hyvää lisätietoa asiasta.
+
+Työkalujen asennus:
+
+```bash
+sudo apt install fido2-tools
+```
+
+Tarkista versionumero ja käytettävissä olevat valitsimet:
+
+```bash
+fido2-token -V
+fido2-token -h
+```
+
+Liitä FIDO2-avain virtuaalikoneeseen USB passthrough -toiminnolla ja listaa havaitut laitteet:
+
+```bash
+fido2-token -L
+```
+
+Komento palauttaa laitteen polun, esimerkiksi:
+
+```text
+/dev/hidraw0
+```
+
+Avaimen tarkempien tietojen lukeminen:
+
+```bash
+fido2-token -I /dev/hidraw0
+```
+
+Tulosteesta voidaan nähdä esimerkiksi:
+
+- avaimen tukemat algoritmit
+- käytettävät yhteystyypit (USB, NFC jne.)
+- valmistajan yksilöllinen AAGUID-tunniste
+- protokollaversiot
+
 
 # 5. Labratakki (H5)
 
