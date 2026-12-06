@@ -850,4 +850,51 @@ Kaappauksesta voidaan tunnistaa esimerkiksi:
 
 Keskeinen havainto oli, että passiivinen kuuntelu paljastaa huomattavan paljon tietoa langattomasta verkosta ilman että hyökkääjän tarvitsee liittyä verkkoon lainkaan.
 
+## a) Analyysi - MQTT-liikenteen analysointi Wiresharkilla
 
+Tässä tehtävässä analysoitiin MQTT-protokollan liikennettä Wiresharkilla. Testiliikenne tuotettiin Mosquitto MQTT -brokerin avulla käyttämällä mosquitto_pub- ja mosquitto_sub-ohjelmia.
+
+Julkaisija:
+
+```bash
+mosquitto_pub -h test.mosquitto.org -t testi -m "heipparallaa"
+```
+
+Tilaaja:
+
+```bash
+mosquitto_sub -h test.mosquitto.org -t testi
+```
+
+Wiresharkissa havaittiin ensin DNS-kysely brokerille test.mosquitto.org, jonka jälkeen muodostettiin TCP-yhteys porttiin 1883.
+
+Yhteyden muodostamisen jälkeen MQTT-protokollassa näkyivät viestit:
+
+```text
+CONNECT
+CONNACK
+PUBLISH
+```
+
+Julkaistu viesti lähetettiin **testi**-topiciin.
+
+Pakettien tarkastelu osoitti, että viestin sisältö kulki selväkielisenä MQTT-yhteydessä. Viestin sisältö näkyi paketin hyötykuormassa heksadesimaalisena datana:
+
+```text
+68656970706172616c6c6161
+```
+
+mikä vastaa ASCII-muodossa merkkijonoa:
+
+```text
+heipparallaa
+```
+
+<p align="center">
+<img width="1127" height="56" alt="image" src="https://github.com/user-attachments/assets/46e2df55-ca40-4430-9e63-5870bcbf0ca4" />
+<img width="1329" height="709" alt="image" src="https://github.com/user-attachments/assets/186ae214-3015-4065-a5cf-ff502dfcb1e5" />
+  <br>
+  <em>Komento ja kaappaus</em>
+</p>
+
+Harjoitus osoitti, että ilman TLS-salausta MQTT-liikennettä voidaan tarkastella helposti verkkokaappauksesta. Tämä on erityisen tärkeää IoT-järjestelmissä, joissa MQTT on yleisesti käytetty viestinvälitysprotokolla.
