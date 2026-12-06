@@ -852,15 +852,15 @@ Tärkein havainto oli, että passiivinen kuuntelu paljastaa huomattavan paljon t
 
 ## a) Analyysi - MQTT-liikenteen analysointi Wiresharkilla
 
-Tässä tehtävässä analysoitiin MQTT-protokollan liikennettä Wiresharkilla. Testiliikenne tuotettiin Mosquitto MQTT -brokerin avulla käyttämällä mosquitto_pub- ja mosquitto_sub-ohjelmia.
+Tässä tehtävässä analysoitiin MQTT-protokollan liikennettä Wiresharkilla. Testiliikenne tuotettiin Mosquitto MQTT -brokerin avulla käyttämällä **mosquitto_pub**- ja **mosquitto_sub** -ohjelmia.
 
-Julkaisija:
+Pub:
 
 ```bash
 mosquitto_pub -h test.mosquitto.org -t testi -m "heipparallaa"
 ```
 
-Tilaaja:
+Sub:
 
 ```bash
 mosquitto_sub -h test.mosquitto.org -t testi
