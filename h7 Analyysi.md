@@ -897,4 +897,8 @@ heipparallaa
   <em>Komento ja kaappaus</em>
 </p>
 
-Tämä analyysi osoitti, että ilman TLS-salausta MQTT-liikennettä voidaan tarkastella helposti verkkokaappauksesta. Tämä on erityisen tärkeää IoT-järjestelmissä, joissa MQTT on yleisesti käytetty viestinvälitysprotokolla.
+Tämä analyysi osoitti, että ilman TLS-salausta MQTT-liikennettä voidaan tarkastella helposti verkkokaappauksesta. Tämä on erityisen tärkeää IoT-järjestelmissä, joissa MQTT on yleisesti käytetty viestinvälitysprotokolla (HiveMQ, s.a)
+
+## Lähteet
+
+- HiveMQ s.a. MQTT essentials. Luettavissa: https://www.hivemq.com/mqtt/. Luettu: 6.12.2026.
