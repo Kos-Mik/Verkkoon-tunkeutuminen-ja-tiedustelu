@@ -848,7 +848,7 @@ Kaappauksesta voidaan tunnistaa esimerkiksi:
 - WPA Handshake
 - PMKID-tiedot
 
-Keskeinen havainto oli, että passiivinen kuuntelu paljastaa huomattavan paljon tietoa langattomasta verkosta ilman että hyökkääjän tarvitsee liittyä verkkoon lainkaan.
+Tärkein havainto oli, että passiivinen kuuntelu paljastaa huomattavan paljon tietoa langattomasta verkosta ilman että hyökkääjän tarvitsee liittyä verkkoon lainkaan.
 
 ## a) Analyysi - MQTT-liikenteen analysointi Wiresharkilla
 
@@ -866,7 +866,7 @@ Tilaaja:
 mosquitto_sub -h test.mosquitto.org -t testi
 ```
 
-Wiresharkissa havaittiin ensin DNS-kysely brokerille test.mosquitto.org, jonka jälkeen muodostettiin TCP-yhteys porttiin 1883.
+Wiresharkissa havaittiin ensin DNS-kysely brokerille test.mosquitto.org, jonka jälkeen muodostettiin TCP-yhteys porttiin **1883**.
 
 Yhteyden muodostamisen jälkeen MQTT-protokollassa näkyivät viestit:
 
@@ -876,9 +876,9 @@ CONNACK
 PUBLISH
 ```
 
-Julkaistu viesti lähetettiin **testi**-topiciin.
+Viesti lähetettiin **testi**-topiciin.
 
-Pakettien tarkastelu osoitti, että viestin sisältö kulki selväkielisenä MQTT-yhteydessä. Viestin sisältö näkyi paketissa suoraan heksadesimaalisena datana ilman minkäänlaisia salauksia:
+Pakettien tarkastelu osoitti, että viestin sisältö kulki selväkielisenä MQTT-yhteydessä. Viesti näkyi paketissa suoraan heksadesimaalisena datana ilman minkäänlaisia salauksia:
 
 ```text
 68656970706172616c6c6161
@@ -892,7 +892,7 @@ heipparallaa
 
 <p align="center">
 <img width="1127" height="56" alt="image" src="https://github.com/user-attachments/assets/46e2df55-ca40-4430-9e63-5870bcbf0ca4" />
-<img width="1329" height="709" alt="image" src="https://github.com/user-attachments/assets/186ae214-3015-4065-a5cf-ff502dfcb1e5" />
+<img width="1329" height="709" alt="image" src="https://github.com/user-attachments/assets/fd1e04db-d2ca-4ef0-af3b-0579a097fd22" />
   <br>
   <em>Komento ja kaappaus</em>
 </p>
