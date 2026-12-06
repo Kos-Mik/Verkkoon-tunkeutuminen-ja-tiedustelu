@@ -892,7 +892,7 @@ heipparallaa
 
 <p align="center">
 <img width="1127" height="56" alt="image" src="https://github.com/user-attachments/assets/46e2df55-ca40-4430-9e63-5870bcbf0ca4" />
-<img width="1329" height="709" alt="image" src="https://github.com/user-attachments/assets/fd1e04db-d2ca-4ef0-af3b-0579a097fd22" />
+<img width="1329" height="709" alt="image" src="https://github.com/user-attachments/assets/01adafa9-4053-476a-912f-60718e4b1e59" />
   <br>
   <em>Komento ja kaappaus</em>
 </p>
