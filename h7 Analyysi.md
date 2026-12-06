@@ -878,7 +878,7 @@ PUBLISH
 
 Julkaistu viesti lähetettiin **testi**-topiciin.
 
-Pakettien tarkastelu osoitti, että viestin sisältö kulki selväkielisenä MQTT-yhteydessä. Viestin sisältö näkyi paketin hyötykuormassa heksadesimaalisena datana:
+Pakettien tarkastelu osoitti, että viestin sisältö kulki selväkielisenä MQTT-yhteydessä. Viestin sisältö näkyi paketissa suoraan heksadesimaalisena datana ilman minkäänlaisia salauksia:
 
 ```text
 68656970706172616c6c6161
@@ -897,4 +897,4 @@ heipparallaa
   <em>Komento ja kaappaus</em>
 </p>
 
-Harjoitus osoitti, että ilman TLS-salausta MQTT-liikennettä voidaan tarkastella helposti verkkokaappauksesta. Tämä on erityisen tärkeää IoT-järjestelmissä, joissa MQTT on yleisesti käytetty viestinvälitysprotokolla.
+Tämä analyysi osoitti, että ilman TLS-salausta MQTT-liikennettä voidaan tarkastella helposti verkkokaappauksesta. Tämä on erityisen tärkeää IoT-järjestelmissä, joissa MQTT on yleisesti käytetty viestinvälitysprotokolla.
